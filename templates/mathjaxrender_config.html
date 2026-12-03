@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+
+{% block content %}
+<head>
+  {{ mathjaxrender_assets.js("assets/js/config.js") }}
+</head>
+
+<div class="jumbotron">
+  <div class="container">
+    <h1>MathJax Render</h1>
+  </div>
+</div>
+
+<div class="container">
+  <div class="form-group">
+    <table class="table">
+      <tr>
+        <th scope="col">Function</th>
+        <th scope="col">Status</th>
+        <th scope="col">Description</th>
+      </tr>
+      {% for config in configs %}
+      <tr>
+        <td>{{ config.name }}</td>
+        {% if config.toggle == "enabled" %}
+          <td><button id="{{ config.config }}" class="toggle-button align-self-center text-center btn btn-primary rounded bg-success">{{ config.toggle }}</button></td>
+        {% else %}
+          <td><button id="{{ config.config }}" class="toggle-button align-self-center text-center btn btn-primary rounded bg-danger">{{ config.toggle }}</button></td>
+        {% endif %}
+        <td><small class="form-text text-muted">{{ config.desc }}</small></td>
+      </tr>
+      {% endfor %}
+    </table>
+    <small class="text-muted">
+      Formulas are rendered on the server with MathJax, so they work although CTFd does
+      not run scripts in challenge descriptions. Write them in the description as
+      <code>$...$</code>, <code>\(...\)</code>, <code>$$...$$</code>, <code>\[...\]</code>
+      or <code>\begin{equation}...\end{equation}</code>; markdown and HTML formatting
+      both work.
+    </small>
+  </div>
+</div>
+{% endblock %}
